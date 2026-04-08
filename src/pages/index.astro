@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { eventTypes, menuCategories, planningSteps, testimonials } from '../data/site';
+
+const heroImage = '/images/catering/20220622_183232.jpg';
+const featuredShots = [
+  {
+    src: '/images/catering/20201010_141601.jpg',
+    alt: 'Outdoor buffet with fruit display and beverage dispensers',
+    title: 'Buffet styling',
+    description: 'Clean presentation built for high-traffic events.',
+  },
+  {
+    src: '/images/catering/20220525_182456.jpg',
+    alt: 'Indoor reception with fully set round tables',
+    title: 'Event ambiance',
+    description: 'Table settings and service that fit formal gatherings.',
+  },
+  {
+    src: '/images/catering/20221230_185913.jpg',
+    alt: 'Chicken salad croissant platter',
+    title: 'Signature bites',
+    description: 'Crowd-friendly options prepared and plated with care.',
+  },
+];
+---
+
+<Layout title="Welcome" description="VIP Catering — Affordable celebrity-style catering for any occasion. From cocktail parties to formal events. We work with your budget.">
+  <section class="relative overflow-hidden bg-gradient-to-b from-amber-50 via-white to-stone-50 py-20 sm:py-28">
+    <div class="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-amber-200/35 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 top-16 h-64 w-64 rounded-full bg-rose-100/30 blur-3xl"></div>
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-amber-700">Catering for every celebration</p>
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">
+          Stress-free catering with polished presentation and affordable pricing
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-stone-600 sm:text-xl">
+          VIP Catering helps make any occasion feel special. From informal cocktail parties to formal events,
+          we create menus that fit your guests, your vision, and your budget.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/menu/" class="rounded-lg bg-amber-700 px-6 py-3 font-medium text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-amber-800 hover:shadow-lg">
+            View Menu
+          </a>
+          <a href="/contact/" class="rounded-lg border-2 border-amber-700 px-6 py-3 font-medium text-amber-800 transition-all hover:-translate-y-0.5 hover:bg-amber-50">
+            Request a Quote
+          </a>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-3xl border border-amber-200 bg-white/60 shadow-xl ring-1 ring-white/60 lg:ml-4">
+        <img
+          src={heroImage}
+          alt="Elegant buffet spread with cheeses, desserts, and styled platters"
+          class="h-full min-h-[20rem] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Recent event setup</p>
+          <p class="mt-2 max-w-md text-sm text-stone-100">
+            Full-service display with hot stations, grazing boards, and dessert presentation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">From recent catering events</h2>
+          <p class="mt-4 text-stone-600">
+            A quick look at real setups and menu items from recent events.
+          </p>
+        </div>
+        <a href="/gallery/" class="inline-flex rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-100">
+          View full gallery
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {featuredShots.map((shot) => (
+          <a
+            href="/gallery/"
+            class="group block overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm ring-1 ring-stone-100 transition-all hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2"
+            aria-label={`View more gallery photos like: ${shot.alt}`}
+          >
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-stone-900/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100"></div>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-stone-900">{shot.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">{shot.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-b from-white to-stone-50 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Built for the kinds of events that matter most</h2>
+        <p class="mt-4 text-stone-600">
+          Whether you need a relaxed brunch spread or a polished reception menu, we tailor each service to your guests, style, and timeline.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {eventTypes.map((eventType) => (
+          <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm ring-1 ring-stone-100 transition-all hover:-translate-y-1 hover:shadow-md">
+            <h3 class="font-semibold text-amber-800">{eventType}</h3>
+            <p class="mt-2 text-sm leading-6 text-stone-600">
+              Custom menu planning and service options designed around your timeline and guest experience.
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Featured menu categories</h2>
+          <p class="mt-4 text-stone-600">
+            Explore popular categories, then contact us to build a menu that fits your event and budget.
+          </p>
+        </div>
+        <a href="/menu/" class="text-sm font-medium text-amber-700 hover:underline">Browse all menu categories</a>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {menuCategories.slice(0, 6).map((category) => (
+          <a href={category.href} class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm ring-1 ring-stone-100 transition-all hover:-translate-y-1 hover:border-amber-300 hover:shadow-md">
+            <h3 class="text-lg font-semibold text-stone-900">{category.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-stone-600">{category.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">How planning works</h2>
+        <p class="mt-4 text-stone-600">
+          Our process is simple, collaborative, and designed to keep planning stress-free.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {planningSteps.map((step, index) => (
+          <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm ring-1 ring-stone-100 transition-all hover:-translate-y-1 hover:shadow-md">
+            <p class="text-sm font-semibold text-amber-700">Step {index + 1}</p>
+            <h3 class="mt-3 text-xl font-semibold text-stone-900">{step.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-stone-600">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-b from-stone-900 to-stone-950 py-16 text-white sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">What clients say</h2>
+        <p class="mt-4 text-stone-300">
+          Our clients trust us for reliable service, thoughtful planning, and standout presentation.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {testimonials.map((item) => (
+          <blockquote class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <p class="text-sm leading-7 text-stone-200">"{item.quote}"</p>
+            <footer class="mt-4 text-sm font-medium text-amber-300">{item.author}</footer>
+          </blockquote>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-3xl border border-white/10 bg-white/5 px-8 py-8 text-center backdrop-blur-sm">
+        <h3 class="text-2xl font-semibold">Ready to plan your event?</h3>
+        <p class="mt-3 text-stone-300">
+          Use the contact page to share your guest count, date, and service style so you can get a tailored quote.
+        </p>
+        <a href="/contact/" class="mt-6 inline-flex rounded-lg bg-amber-700 px-6 py-3 font-medium text-white transition-colors hover:bg-amber-800">
+          Start Your Quote
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

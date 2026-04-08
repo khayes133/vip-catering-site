@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props as Props;
+const metaDescription = description ?? 'VIP Catering Co — Affordable celebrity-style catering for any occasion. From cocktail parties to formal events.';
+const pageTitle = `${title} | VIP Catering Co`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="min-h-screen bg-stone-50 text-stone-900">
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-amber-800"
+    >
+      Skip to content
+    </a>
+    <header class="border-b border-stone-200 bg-white">
+      <div class="border-b border-stone-100 bg-stone-950 text-stone-100">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm sm:px-6">
+          <p>Affordable celebrity treatment for any occasion.</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="tel:8017096535" class="transition-colors hover:text-amber-300">801 709 6535</a>
+            <a href="mailto:vipcaterco@gmail.com" class="transition-colors hover:text-amber-300">vipcaterco@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="mx-auto flex max-w-6xl justify-center px-4 py-6 text-center sm:px-6">
+        <a href="/" class="m-0 inline-flex items-center justify-center p-0 leading-none" aria-label="VIP Catering Co home">
+          <img
+            src="/images/branding/vip-catering-logo.png"
+            alt="VIP Catering Co logo"
+            class="m-0 block h-32 w-auto max-w-[28rem] p-0 object-contain sm:h-40 sm:max-w-[34rem]"
+            loading="eager"
+          />
+        </a>
+      </div>
+      <nav class="sticky top-0 z-40 border-y border-stone-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <div class="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 sm:px-6">
+          <ul class="flex flex-wrap justify-center gap-5 text-base sm:gap-7">
+            <li><a href="/" class="text-stone-600 transition-colors hover:text-amber-700">Welcome</a></li>
+            <li><a href="/menu/" class="text-stone-600 transition-colors hover:text-amber-700">Menu</a></li>
+            <li><a href="/gallery/" class="text-stone-600 transition-colors hover:text-amber-700">Gallery</a></li>
+            <li><a href="/contact/" class="text-stone-600 transition-colors hover:text-amber-700">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-stone-200 bg-stone-100 py-10">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-3">
+        <div>
+          <img
+            src="/images/branding/vip-catering-logo.png"
+            alt="VIP Catering Co logo"
+            class="h-16 w-auto max-w-[16rem] object-contain"
+            loading="lazy"
+          />
+          <p class="mt-3 text-sm leading-6 text-stone-600">
+            Stress-free catering for cocktail parties, formal events, and celebrations of all sizes.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-stone-900">Explore</p>
+          <ul class="mt-3 space-y-2 text-sm text-stone-600">
+            <li><a href="/" class="transition-colors hover:text-amber-700">Welcome</a></li>
+            <li><a href="/menu/" class="transition-colors hover:text-amber-700">Menu</a></li>
+            <li><a href="/gallery/" class="transition-colors hover:text-amber-700">Gallery</a></li>
+            <li><a href="/contact/" class="transition-colors hover:text-amber-700">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-stone-900">Contact</p>
+          <ul class="mt-3 space-y-2 text-sm text-stone-600">
+            <li><a href="tel:8017096535" class="transition-colors hover:text-amber-700">801 709 6535</a></li>
+            <li><a href="mailto:vipcaterco@gmail.com" class="transition-colors hover:text-amber-700">vipcaterco@gmail.com</a></li>
+            <li>Quotes tailored to your event and budget.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mx-auto mt-8 max-w-6xl border-t border-stone-200 px-4 pt-6 text-sm text-stone-500 sm:px-6">
+        <p>© {new Date().getFullYear()} VIP Catering Co. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

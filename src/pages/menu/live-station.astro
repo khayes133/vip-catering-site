@@ -1,0 +1,12 @@
+---
+import MenuCategoryPage from '../../components/MenuCategoryPage.astro';
+import { menuCategories } from '../../data/site';
+
+const category = menuCategories.find((item) => item.slug === 'live-station');
+
+if (!category) {
+  throw new Error('Live station category not found.');
+}
+---
+
+<MenuCategoryPage category={category} />

@@ -1,0 +1,12 @@
+---
+import MenuCategoryPage from '../../components/MenuCategoryPage.astro';
+import { menuCategories } from '../../data/site';
+
+const category = menuCategories.find((item) => item.slug === 'entrees');
+
+if (!category) {
+  throw new Error('Entrees category not found.');
+}
+---
+
+<MenuCategoryPage category={category} />

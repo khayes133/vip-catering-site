@@ -1,0 +1,295 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { galleryCollections } from '../../data/site';
+
+const showcaseImages = [
+  {
+    src: '/images/catering/20221230_185842.jpg',
+    alt: 'Cheese display with breads and fruit garnish',
+    title: galleryCollections[0].title,
+    description: galleryCollections[0].description,
+  },
+  {
+    src: '/images/catering/20210828_182805.jpg',
+    alt: 'Savory skewers arranged in a catering tray',
+    title: galleryCollections[1].title,
+    description: galleryCollections[1].description,
+  },
+  {
+    src: '/images/catering/20220525_182456.jpg',
+    alt: 'Banquet-style event setup with plated tables',
+    title: galleryCollections[2].title,
+    description: galleryCollections[2].description,
+  },
+];
+
+const galleryImages = [
+  {
+    src: '/images/catering/20220622_183232.jpg',
+    alt: 'Elegant buffet presentation with rose petals and plated desserts',
+  },
+  {
+    src: '/images/catering/20220622_183245.jpg',
+    alt: 'Wide marble-hall buffet spread with floral decor',
+  },
+  {
+    src: '/images/catering/20220622_183256.jpg',
+    alt: 'Angled buffet table with drink dispensers and plated desserts',
+  },
+  {
+    src: '/images/catering/20220622_183322.jpg',
+    alt: 'Close-up of cheese display and garnish presentation',
+  },
+  {
+    src: '/images/catering/20221230_185913.jpg',
+    alt: 'Chicken salad croissant mini sandwiches',
+  },
+  {
+    src: '/images/catering/20221230_185806.jpg',
+    alt: 'Assorted dessert display including bars and berry tarts',
+  },
+  {
+    src: '/images/catering/20221230_185811.jpg',
+    alt: 'Mini berry cream tarts dusted with powdered sugar',
+  },
+  {
+    src: '/images/catering/20221230_185817.jpg',
+    alt: 'Tray of mini brownie bites',
+  },
+  {
+    src: '/images/catering/20210313_174946.jpg',
+    alt: 'Colorful crudite display with assorted fresh vegetables',
+  },
+  {
+    src: '/images/catering/20210429_185700.jpg',
+    alt: 'Dessert martini bar with fruit and topping options',
+  },
+  {
+    src: '/images/catering/20210429_185634.jpg',
+    alt: 'Live station setup with saute burners',
+  },
+  {
+    src: '/images/catering/20190713_184453.jpg',
+    alt: 'Fruit display with carved garnish and melon slices',
+  },
+  {
+    src: '/images/catering/20210828_182717.jpg',
+    alt: 'Full buffet setup in a bright event room',
+  },
+  {
+    src: '/images/catering/20210828_182754.jpg',
+    alt: 'Sesame chicken skewers in catering tray',
+  },
+  {
+    src: '/images/catering/20221230_185828.jpg',
+    alt: 'Mini dessert bites on a serving tray',
+  },
+  {
+    src: '/images/catering/20221217_175816.jpg',
+    alt: 'Hot cocoa and wassail beverage station',
+  },
+];
+---
+
+<Layout title="Gallery" description="Photo gallery of VIP Catering Co events and creations.">
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Gallery</h1>
+        <p class="mt-4 text-lg leading-8 text-stone-600">
+          Browse a selection of our buffet presentations, signature dishes, dessert displays, and event setups.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {showcaseImages.map((collection) => (
+          <button
+            type="button"
+            class="group w-full cursor-zoom-in overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 text-left shadow-sm transition-shadow hover:shadow-lg"
+            data-gallery-trigger
+            data-gallery-src={collection.src}
+            data-gallery-alt={collection.alt}
+            aria-label={`View larger image: ${collection.alt}`}
+          >
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={collection.src}
+                alt={collection.alt}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-stone-900/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100"></div>
+            </div>
+            <div class="p-6">
+              <h2 class="text-xl font-semibold text-stone-900">{collection.title}</h2>
+              <p class="mt-3 text-sm leading-6 text-stone-600">{collection.description}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-10 columns-1 gap-6 space-y-6 md:columns-2 lg:columns-3">
+        {galleryImages.map((image) => (
+          <figure class="group relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm break-inside-avoid">
+            <button
+              type="button"
+              class="block w-full cursor-zoom-in text-left"
+              data-gallery-trigger
+              data-gallery-src={image.src}
+              data-gallery-alt={image.alt}
+              aria-label={`View larger image: ${image.alt}`}
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                class="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            </button>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+          </figure>
+        ))}
+      </div>
+
+      <div
+        id="gallery-lightbox"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Expanded gallery image"
+      >
+        <p
+          id="gallery-lightbox-count"
+          class="absolute left-4 top-4 rounded-full border border-white/25 bg-stone-900/70 px-3 py-1 text-sm font-medium text-white"
+        ></p>
+        <button
+          type="button"
+          class="absolute right-4 top-4 rounded-full border border-white/40 bg-stone-900/70 px-3 py-1 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+          data-gallery-close
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/40 bg-stone-900/70 px-3 py-2 text-xl leading-none text-white transition-colors hover:bg-stone-800 sm:left-6"
+          data-gallery-prev
+          aria-label="View previous image"
+        >
+          &#8249;
+        </button>
+        <button
+          type="button"
+          class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/40 bg-stone-900/70 px-3 py-2 text-xl leading-none text-white transition-colors hover:bg-stone-800 sm:right-6"
+          data-gallery-next
+          aria-label="View next image"
+        >
+          &#8250;
+        </button>
+        <div class="flex max-w-[95vw] flex-col items-center gap-3">
+          <img
+            id="gallery-lightbox-image"
+            src=""
+            alt=""
+            class="max-h-[84vh] max-w-[95vw] rounded-xl border border-white/20 object-contain shadow-2xl"
+          />
+          <p id="gallery-lightbox-caption" class="text-center text-sm text-stone-100 sm:text-base"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxImage = document.getElementById('gallery-lightbox-image');
+      const lightboxCaption = document.getElementById('gallery-lightbox-caption');
+      const lightboxCount = document.getElementById('gallery-lightbox-count');
+      const triggers = document.querySelectorAll('[data-gallery-trigger]');
+      const closeButton = document.querySelector('[data-gallery-close]');
+      const prevButton = document.querySelector('[data-gallery-prev]');
+      const nextButton = document.querySelector('[data-gallery-next]');
+      if (
+        !lightbox ||
+        !lightboxImage ||
+        !lightboxCaption ||
+        !lightboxCount ||
+        !closeButton ||
+        !prevButton ||
+        !nextButton ||
+        triggers.length === 0
+      ) {
+        return;
+      }
+
+      const galleryData = Array.from(triggers).map((trigger) => ({
+        src: trigger.getAttribute('data-gallery-src') ?? '',
+        alt: trigger.getAttribute('data-gallery-alt') ?? '',
+      }));
+      let currentIndex = 0;
+
+      const renderCurrentImage = () => {
+        const currentImage = galleryData[currentIndex];
+        if (!currentImage || !currentImage.src) return;
+        lightboxImage.src = currentImage.src;
+        lightboxImage.alt = currentImage.alt;
+        lightboxCaption.textContent = currentImage.alt;
+        lightboxCount.textContent = `${currentIndex + 1} / ${galleryData.length}`;
+      };
+
+      const openLightbox = (index) => {
+        currentIndex = index;
+        renderCurrentImage();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      };
+
+      const showPrevious = () => {
+        currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
+        renderCurrentImage();
+      };
+
+      const showNext = () => {
+        currentIndex = (currentIndex + 1) % galleryData.length;
+        renderCurrentImage();
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImage.src = '';
+        lightboxImage.alt = '';
+        lightboxCaption.textContent = '';
+        lightboxCount.textContent = '';
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      triggers.forEach((trigger, index) => {
+        trigger.addEventListener('click', () => {
+          openLightbox(index);
+        });
+      });
+
+      closeButton.addEventListener('click', closeLightbox);
+      prevButton.addEventListener('click', showPrevious);
+      nextButton.addEventListener('click', showNext);
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (lightbox.classList.contains('hidden')) return;
+
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          showPrevious();
+        } else if (event.key === 'ArrowRight') {
+          showNext();
+        }
+      });
+    })();
+  </script>
+</Layout>

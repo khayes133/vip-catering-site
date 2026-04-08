@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { menuCategories } from '../../data/site';
+---
+
+<Layout title="Menu" description="Browse our catering menu — breakfast, hors d'oeuvres, live stations, entrees, soups, salads, and desserts.">
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Catering Menu</h1>
+        <p class="mt-4 text-lg leading-8 text-stone-600">
+          Explore our most-requested categories, from breakfast and hors d'oeuvres to entrees, live stations, and desserts.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {menuCategories.map((category) => (
+          <a
+            href={category.href}
+            class="rounded-2xl border border-stone-200 bg-stone-50 p-6 transition-colors hover:border-amber-300 hover:bg-white"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-xl font-semibold text-stone-900">{category.title}</h2>
+                <p class="mt-3 text-sm leading-6 text-stone-600">{category.summary}</p>
+              </div>
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800">
+                View
+              </span>
+            </div>
+            <p class="mt-5 text-sm leading-6 text-stone-500">{category.serviceNote}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+        <h2 class="text-lg font-semibold text-amber-900">Need a custom package?</h2>
+        <p class="mt-3 max-w-3xl text-sm leading-6 text-stone-700">
+          Menus are adjusted for guest count, dietary needs, venue logistics, and service style. If you do not see exactly what you need, request a quote and we can shape a package around your event.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
